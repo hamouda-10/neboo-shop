@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #3a1e1e;
+  --ink-soft: rgba(58, 30, 30, 0.72);
+  --cream: #fff8f3;
+  --cream-warm: #f7efe8;
+  --accent: #d55575;
+  --bg: #f7bdcb;
+  --ease: cubic-bezier(0.19, 0.75, 0.22, 1);
+  --spring: cubic-bezier(0.2, 0.86, 0.31, 1.09);
+  --drawer-ease: cubic-bezier(0.2, 0.75, 0.24, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  direction: rtl;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--cream);
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  font-feature-settings: "tnum" on;
+}
+
+/* Professional Arabic Ruq'ah Calligraphy font */
+.font-ruqaa {
+  font-family: 'Aref Ruqaa', serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global paper grain overlay using SVG feTurbulence */
+.paper-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Dynamic Hero Stage surface */
+.hero-stage-surface {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 52% 47%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 42%, rgba(58, 30, 30, 0.04) 100%);
+  transition: background-color 0.48s var(--ease);
+}
+
+/* Foil pack sprite crop from the single 3840x2160 pack sheet */
+.foil {
+  display: inline-block;
+  aspect-ratio: 720 / 1790;
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152100_5e900094-34c0-4c7e-9c0e-f1f97da7fdde.png&w=1600&q=85");
+  background-repeat: no-repeat;
+  background-size: 533.33% auto;
+  background-position-y: 50.27%;
+  filter: drop-shadow(0 8px 14px rgba(58, 30, 30, 0.16));
+  flex-shrink: 0;
+}
+
+.foil.f0 { background-position-x: 2.388%; }
+.foil.f1 { background-position-x: 26.346%; }
+.foil.f2 { background-position-x: 50.112%; }
+.foil.f3 { background-position-x: 73.814%; }
+.foil.f4 { background-position-x: 97.708%; }
+
+/* Nibbo! Wordmark tilt & spring hover */
+.nibbo-logo {
+  display: inline-block;
+  transform: rotate(-6deg) skewX(-6deg);
+  transition: transform 0.24s var(--spring);
+}
+.nibbo-logo:hover {
+  transform: rotate(-10deg) skewX(-6deg) scale(1.05);
+}
+
+/* Button tactile press */
+.pressable {
+  transition: transform 0.18s var(--ease), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.pressable:active:not(:disabled) {
+  transform: scale(0.956);
+}
+
+/* Pack lineup hover & active transforms */
+.pack-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.pack-btn .pack-inner {
+  transform: rotate(var(--lean, 0deg));
+  transition: transform 0.34s var(--spring);
+  will-change: transform;
+}
+
+.pack-btn[aria-pressed="true"] .pack-inner {
+  transform: translateY(-9.5%) scale(1.2) rotate(0deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pack-btn:hover:not([aria-pressed="true"]) .pack-inner {
+    transform: translateY(-12%) scale(1.15) rotate(0deg);
+  }
+}
+
+.pack-btn .pack-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease 0.14s, transform 0.2s ease 0.14s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pack-btn:hover .pack-tooltip,
+  .pack-btn:focus-visible .pack-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Curved underline below active pack */
+.pack-curve {
+  width: 62%;
+  height: 10px;
+  border-top: 3px solid var(--ink);
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  margin-top: 4px;
+}
+
+/* Soft multiply shadow under burst */
+.burst-shadow {
+  background: radial-gradient(ellipse at center, rgba(168, 60, 92, 0.24) 0%, rgba(168, 60, 92, 0) 70%);
+  mix-blend-mode: multiply;
+}
+
+/* Carton pack-in animation */
+@keyframes packIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-25%) rotate(-8deg) scale(1.16);
+  }
+  86% {
+    opacity: 1;
+    transform: translateY(1%) rotate(0.5deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-pack-in {
+  animation: packIn 0.45s var(--spring) backwards;
+}
+
+/* 32-point Stamp confirmation animation */
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-30deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-stamp-in {
+  animation: stampIn 0.45s var(--spring) both;
+}
+
+/* Drawer animations */
+@keyframes drawerSlideInRtl {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerLiftIn {
+  from {
+    opacity: 0.4;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.drawer-backdrop {
+  background: rgba(58, 18, 28, 0.36);
+  backdrop-filter: blur(3px);
+  animation: backdropFade 0.25s ease both;
+}
+
+.drawer-panel {
+  background: var(--cream);
+  animation: drawerSlideInRtl 0.34s var(--drawer-ease) both;
+}
+
+@media (max-width: 540px) {
+  .drawer-panel {
+    animation: drawerLiftIn 0.3s var(--drawer-ease) both;
+  }
+}
+
+@keyframes sheetSlideForward {
+  from {
+    opacity: 0.35;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheetSlideBack {
+  from {
+    opacity: 0.35;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sheet-forward {
+  animation: sheetSlideForward 0.213s var(--ease) both;
+}
+
+.sheet-back {
+  animation: sheetSlideBack 0.213s var(--ease) both;
+}
+
+/* 3D Folding Gift Note Card */
+.gift-stage {
+  perspective: 1200px;
+}
+
+.gift-card-wrap {
+  position: relative;
+  width: 46%;
+  aspect-ratio: 360 / 462;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+  transform: translateX(0%) rotate(4deg);
+  transition: transform 0.73s cubic-bezier(0.27, 0.68, 0.3, 1);
+}
+
+.gift-card-wrap.is-open {
+  transform: translateX(-26%) rotate(-2deg);
+}
+
+.gift-page-inside-right {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #fffdf9;
+  border: 1px solid rgba(58, 30, 30, 0.14);
+  box-shadow: 0 12px 26px rgba(58, 30, 30, 0.12);
+  overflow: hidden;
+}
+
+.gift-cover-fold {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(-6deg);
+  transition: transform 0.73s cubic-bezier(0.27, 0.68, 0.3, 1);
+  cursor: pointer;
+}
+
+.gift-card-wrap:not(.is-open):hover .gift-cover-fold {
+  transform: rotateY(-18deg);
+}
+
+.gift-card-wrap.is-open .gift-cover-fold {
+  transform: rotateY(-173deg);
+}
+
+.gift-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(58, 30, 30, 0.16);
+}
+
+.gift-face-back {
+  transform: rotateY(180deg);
+  background: #fff5ec;
+  border: 1px solid rgba(58, 30, 30, 0.12);
+}
+
+/* Conic ray story card */
+.story-rays {
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 62%,
+      rgba(255, 255, 255, 0.11) 0deg 10deg,
+      transparent 10deg 20deg
+    ),
+    #d55575;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
